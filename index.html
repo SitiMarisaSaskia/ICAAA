@@ -67,7 +67,30 @@ dd{margin:0;align-self:center;overflow-wrap:anywhere}
 
 .embed{width:100%;height:760px;border:3px solid var(--ungu-muda);border-radius:18px;background:#fff;margin-top:8px}
 .taman{display:block;width:min(100%,520px);margin:0 auto;position:relative;z-index:1}
+/* halaman dalam sajian data */
+.subtab{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.subtab button{font:600 .95rem 'Fredoka',sans-serif;color:var(--ungu-tua);background:#fff;border:2px solid var(--ungu-muda);border-radius:999px;padding:6px 16px;cursor:pointer}
+.subtab button[aria-selected="true"]{background:var(--ungu);border-color:var(--ungu);color:#fff}
+.subhal{display:none}.subhal.aktif{display:block}
+.kosongbox{border:3px dashed var(--ungu-muda);border-radius:18px;padding:40px 18px;text-align:center;color:var(--muted);font-weight:700;background:#fbfaff}
 /* sajian data */
+/* diagram */
+.diagrams{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:14px 0}
+.kotak{border:2px solid var(--ungu-muda);border-radius:18px;padding:14px;background:#fbfaff;min-width:0}
+.kotak.lebar{grid-column:1/-1}
+.kotak h3{font-size:1.05rem;color:var(--ungu-tua);margin-bottom:10px}
+.donat{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.donat svg{width:140px;height:140px;flex:none}
+.donat .tengah{font:700 22px 'Fredoka',sans-serif;fill:#54449a}
+.legenda{list-style:none;margin:0;padding:0;font-size:.9rem;font-weight:600}
+.legenda i,.legendaH i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px}
+.legendaH{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.85rem;font-weight:600;margin-bottom:10px}
+.baris.rata{grid-template-columns:minmax(90px,40%) 1fr 44px}
+.tumpuk{display:grid;grid-template-columns:minmax(90px,42%) 1fr;gap:8px;align-items:center;margin:5px 0;font-size:.82rem;font-weight:600}
+.tumpuk .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tumpuk .bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:#ece7fb}
+.tumpuk .bar span{display:block;height:100%}
+
 .ringkas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:6px 0 14px}
 .angka{background:linear-gradient(135deg,var(--lavender),#e3f2ff);border:2px solid var(--ungu-muda);border-radius:18px;padding:10px 14px;text-align:center}
 .angka b{display:block;font:700 2rem 'Fredoka',sans-serif;color:var(--ungu-tua);line-height:1.1}
@@ -88,7 +111,7 @@ dd{margin:0;align-self:center;overflow-wrap:anywhere}
 .tabelbox{overflow:auto;max-height:480px;border:2px solid var(--ungu-muda);border-radius:18px}
 .tabel{border-collapse:collapse;width:100%;font-size:.95rem}
 .tabel th{position:sticky;top:0;background:var(--ungu-muda);color:var(--ungu-tua);text-align:left;padding:8px 12px;min-width:130px;max-width:240px;font-size:.85rem;cursor:pointer;font-family:'Fredoka',sans-serif}
-.tabel td{padding:7px 12px;border-top:1px solid #ece7fb;vertical-align:top;min-width:70px}
+.tabel td{max-width:360px;padding:7px 12px;border-top:1px solid #ece7fb;vertical-align:top;min-width:70px}
 .tabel tbody tr:nth-child(even){background:#f8f5ff}
 .tabel tbody tr:hover{background:#e9f4ff}
 .kosongtbl{text-align:center;color:var(--muted);padding:18px!important}
@@ -138,6 +161,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-wei
     <button role="tab" aria-selected="false" data-tab="tugas2">🌷 Tugas 2</button>
     <button role="tab" aria-selected="false" data-tab="tugas3">🐾 Tugas 3</button>
     <button role="tab" aria-selected="false" data-tab="tugas4">💜 Tugas 4</button>
+    <button role="tab" aria-selected="false" data-tab="tugasakhir">🏆 Tugas Akhir</button>
   </nav>
 
   <section id="tugas1" class="aktif">
@@ -163,6 +187,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-wei
   <section id="tugas2"><div class="kartu isi" id="isi2"></div></section>
   <section id="tugas3"><div class="kartu isi" id="isi3"></div></section>
   <section id="tugas4"><div class="kartu isi" id="isi4"></div></section>
+  <section id="tugasakhir"></section>
 
   <svg class="taman" viewBox="0 0 400 80" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs><symbol id="tl" viewBox="0 0 40 80"><path d="M20 80 L20 40" stroke="#7fcfa5" stroke-width="3"/><path d="M20 72 Q5 64 8 48 Q18 54 20 68Z" fill="#9be0bb"/><path d="M10 34 Q8 12 20 8 Q32 12 30 34 Q20 44 10 34Z" fill="currentColor"/><path d="M15 31 Q14 15 20 8 Q26 15 25 31 Q20 36 15 31Z" fill="#fff" opacity=".35"/></symbol></defs>
@@ -199,8 +224,10 @@ const VIDEO = { file:'video.mp4' };
 const TUGAS = {
   2: {
     judul:'Tugas 2',
-    deskripsiLink:'Link formulir Tugas 2.',
+    deskripsiLink:'Link formulir Tugas 2. Formulirnya juga bisa diisi langsung di halaman ini.',
     links:[ { label:'Buka formulir Tugas 2 🌸', url:'https://forms.gle/turj5u5xLpFPPQkN9' } ],
+    formEmbed:'https://docs.google.com/forms/d/e/1FAIpQLSc7yQVUOWhthAQkB38J9bEe4lkMZJ5AcE89LkaRSmPsDeIprw/viewform?embedded=true',
+    formLink:'https://forms.gle/turj5u5xLpFPPQkN9',
     tanpaData:true
   },
   3: {
@@ -208,7 +235,9 @@ const TUGAS = {
     deskripsiLink:'Link formulir Tugas 3. Formulirnya juga bisa diisi langsung di halaman ini.',
     links:[ { label:'Buka formulir Tugas 3 🌷', url:'https://docs.google.com/forms/d/e/1FAIpQLSezTgpKQauFSs2G0sKIz7jK4IZ5jQu2iYsn_W-X5a1KKJz4mQ/viewform' } ],
     formEmbed:'https://docs.google.com/forms/d/e/1FAIpQLSezTgpKQauFSs2G0sKIz7jK4IZ5jQu2iYsn_W-X5a1KKJz4mQ/viewform?embedded=true',
+    formLink:'https://docs.google.com/forms/d/e/1FAIpQLSezTgpKQauFSs2G0sKIz7jK4IZ5jQu2iYsn_W-X5a1KKJz4mQ/viewform',
     deskripsiData:'Hasil Tugas 3 dalam bentuk tabel dan grafik (Tingkat Kepuasan Pengguna Dompet Digital OVO).',
+    lipat:true,
     sheetUrl:'https://docs.google.com/spreadsheets/d/1bACTy2GCkf6fHW6SNxGLOdBoyeZVB9Yt13krfK5QAgM/edit?resourcekey=&gid=403555522#gid=403555522',
     csvData:`Timestamp,Email Address,Nama,Jenis Kelamin,1. Bagaimana tingkat kepuasan anda terhadap kemudahan memilih metode Transfer antar Bank sesuai di aplikasi OVO?,2. Bagaimana tingkat kepuasan anda terhadap kestabilan layanan transfer antar Bank pada aplikasi OVO?,3. Bagaimana tingkat kepuasan anda terhadap ketepatan waktu penyelesaian transaksi transfer antar bank pada aplikasi OVO?,4. Bagaimana tingkat kepuasan anda terhadap kemampuan aplikasi OVO dalam memproses transaksi transfer antar bank tanpa keterlambatan?,5. Bagaimana tingkat kepuasan anda terhadap ketersedian layanan transfer antar bank OVO saat dibutuhkan?,6. Bagaimana tingkat kepuasan anda terhadap kejelasan informasi biaya administrasi transfer antar bank pada aplikasi OVO?,7. Bagaimana tingkat kepuasan anda terhadap keakuratan informasi nama dan nomor rekening tujuan pada aplikasi OVO?,8. Bagaimana tingkat kepuasan anda terhadap kejelasan informasi status keberhasilan atau kegagalan transaksi pada aplikasi OVO? ,9. Bagaimana tingkat kepuasan anda terhadap kelengkapan bukti transaksi yang diberikan oleh aplikasi OVO?,10. Bagaimana tingkat kepuasan anda terhadap kemudahan mengakses riwayat transaksi transfer antar bank pada aplikasi OVO?,11. Bagaimana tingkat kepuasan anda terhadap keterjangkauan biaya administrasi transfer antar bank pada aplikasi OVO?,12. Bagaimana tingkat kepuasan anda terhadap kesesuaian biaya transfer dengan manfaat yang diperoleh pada aplikasi OVO?,13. Bagaimana tingkat kepuasan anda terhadap penghematan biaya yang diperoleh dengan menggunakan aplikasi OVO?,14. Bagaimana tingkat kepuasan anda terhadap keuntungan dari promo atau bebas biaya transfer yang ditawarkan oleh aplikasi OVO?,15. Bagaimana tingkat kepuasan anda terhadap nilai ekonomis layanan transfer antar bank pada aplikasi OVO?,16. Bagaimana tingkat kepuasan anda terhadap keamanan transaksi transfer antar bank melalui aplikasi OVO?,17. Bagaimana tingkat kepuasan anda terhadap penggunaan PIN atau autentikasi untuk melindungi transaksi pada aplikasi OVO?,18. Bagaimana tingkat kepuasan anda terhadap fitur konfirmasi sebelum transaksi transfer antar bank dilakukan pada aplikasi OVO?,19. Bagaimana tingkat kepuasan anda terhadap perlindungan data rekening dan informasi pribadi pengguna pada aplikasi OVO?,20. Bagaimana tingkat kepuasan anda terhadap pemberitahuan aktivitas transaksi yang mencurigakan?,21. Bagaimana tingkat kepuasan anda terhadap kemudahan langkah-langkah melakukan transfer antar bank melalui aplikasi OVO?,22. Bagaimana tingkat kepuasan anda terhadap penghematan waktu dalam melakukan transfer menggunakan aplikasi OVO?,23. Bagaimana tingkat kepuasan anda terhadap kesederhanaan tahapan proses transfer antar bank pada aplikasi OVO?,24. Bagaimana tingkat kepuasan anda terhadap kemudahan menemukan fitur transfer antar bank pada aplikasi OVO?,25. Bagaimana tingkat kepuasan anda terhadap kepraktisan transfer antar bank melalui OVO dibandingkan metode transfer lainnya?,26. Bagaimana tingkat kepuasan anda terhadap kemudahan penggunaan layanan transfer antar bank pada aplikasi OVO?,27. Bagaimana tingkat kepuasan anda terhadap pelayanan aplikasi OVO ketika terjadi kendala transaksi antar bank?,28. Bagaimana tingkat kepuasan anda terhadap kemudahan menghubungi customer service OVO?,29. Bagaimana tingkat kepuasan anda terhadap solusi yang diberikan aplikasi OVO ketika transaksi mengalami kegagalan?,30. Bagaimana tingkat kepuasan anda secara keseluruhan terhadap layanan transfer antar bank pada aplikasi OVO?
 11/17/2026 14:31:53,rahmatullah87344@gmail.com,M.Rahmatullah,Laki-Laki,Puas,Sangat Puas,Puas,Puas,Puas,Puas,Sangat Puas,Puas,Sangat Puas,Puas,Sangat Puas,Sangat Puas,Puas,Netral,Netral,Sangat Puas,Sangat Puas,Netral,Sangat Puas,Sangat Puas,Puas,Netral,Puas,Sangat Puas,Sangat Puas,Netral,Sangat Puas,Puas,Sangat Puas,Puas
@@ -219,19 +248,34 @@ const TUGAS = {
 11/20/2026 14:55:44,saharukan96@gmail.com,Kacok,Laki-Laki,Netral,Netral,Puas,Puas,Puas,Puas,Puas,Netral,Puas,Netral,Netral,Puas,Puas,Puas,Puas,Puas,Netral,Puas,Netral,Netral,Netral,Netral,Netral,Netral,Puas,Netral,Netral,Netral,Netral,Netral
 11/20/2026 19:25:21,aldiyolandas12@gmail.com,Aldi Yolanda Syamsuddin ,Laki-Laki,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas
 11/21/2026 9:19:58,apriyawanharlan@gmail.com,Harlan,Laki-Laki,Sangat Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas
-11/22/2026 17:55:21,safarsafaruddin135@gmail.com,Safaruddin,Laki-Laki,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas`
+11/22/2026 17:55:21,safarsafaruddin135@gmail.com,Safaruddin,Laki-Laki,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas,Sangat Puas
+11/23/2026 15:52:57,2410913320030@mhs.ulm.ac.id,Aurora Levina N,Perempuan,Puas,Puas,Netral,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Puas,Netral,Puas,Puas,Netral,Netral,Tidak Puas,Netral,Netral,Netral`
   },
   4: {
     judul:'Tugas 4',
-    deskripsiLink:'Link Tugas 4 belum diisi.',
-    links:[],                // contoh: [ { label:'Buka Tugas 4', url:'https://...' } ]
-    deskripsiData:'Data Tugas 4 belum diisi.',
-    sheetUrl:''              // tempel link Google Sheets di sini
+    deskripsiLink:'Formulir Tugas 4. Isi langsung di halaman ini.',
+    links:[
+      { label:'Buka formulir Tugas 4 💜', url:'https://forms.gle/37tzHEtVji2jgWiL7' },
+      { label:'Buka Google Sheet Tugas 4 📄', url:'https://docs.google.com/spreadsheets/d/1JCsrslmpRFxkIDUFwpTXPHLIVzFGlAqu9bPgkQzo4F8/edit?usp=sharing' },
+      { label:'Buka diagram Tugas 4 📈', url:'https://datastudio.google.com/embed/reporting/b7327edb-eec0-470a-b634-eabd3d582adf/page/page_12345' }
+    ],
+    formEmbed:'https://docs.google.com/forms/d/e/1FAIpQLSejbIIP49PrT3z5biFLpkBhjEFgLf4LyYsuzYfXsV4s24H62Q/viewform?embedded=true',
+    formLink:'https://forms.gle/37tzHEtVji2jgWiL7',
+    formFirst:true,
+    deskripsiData:'Sajian data diagram Tugas 4 (Rencana Usaha Kelompok POKDAKAN).',
+    dua:true,
+    diagramEmbed:'https://datastudio.google.com/embed/reporting/b7327edb-eec0-470a-b634-eabd3d582adf/page/page_12345'
+  },
+  akhir: {
+    judul:'Tugas Akhir',
+    deskripsiLink:'Link Tugas Akhir belum diisi.',
+    links:[],                 // contoh: [ { label:'Buka Tugas Akhir', url:'https://...' } ]
+    tanpaData:true
   }
 };
 
 // Kolom yang judulnya cocok dengan pola ini disembunyikan (data pribadi)
-const KOLOM_PRIBADI = /e-?mail|surel|telepon|telpon|no\.?\s?hp|whatsapp|\bwa\b|nomor\s*(hp|telepon|telp|wa)/i;
+const KOLOM_PRIBADI = /token|e-?mail|surel|telepon|telpon|no\.?\s?hp|whatsapp|\bwa\b|nomor\s*(hp|telepon|telp|wa)/i;
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -287,6 +331,61 @@ function parseCSV(t){
   return r.filter(x=>x.some(v=>v.trim()!==''));
 }
 
+function angkaID(t){ return +String(t).replace(/\./g,'').replace(',','.'); }
+function gambarDiagram4(n, head, data, lokal){
+  const box = $('#diagram'+n); if(!box) return;
+  const kol = re => head.findIndex(h => re.test(h));
+  const iB = kol(/ditebar/i), iM = kol(/total kebutuhan modal/i), iS = kol(/sumber permodalan/i), iP = kol(/target utama pemasaran|pemasaran hasil panen/i), iK = kol(/kendala terbesar/i);
+  const sel = (r,i) => i < 0 ? '' : (r[i] || '');
+  const ambil = (r,i,re) => { const m = sel(r,i).match(re); return m ? angkaID(m[1]) : null; };
+  const benih = data.map(r => ambil(r,iB,/([\d.]+)\s*ekor/i));
+  const luas  = data.map(r => ambil(r,iB,/([\d.]+)\s*m²/i));
+  const modal = data.map(r => ambil(r,iM,/Rp\s*([\d.]+)/i));
+  const rata = a => { const v = a.filter(x => x !== null); return v.length ? v.reduce((x,y) => x+y, 0)/v.length : null; };
+  const fmt = v => Math.round(v).toLocaleString('id-ID');
+  const rp = v => 'Rp ' + (v/1e6).toLocaleString('id-ID',{maximumFractionDigits:1}) + ' jt';
+
+  function batang(judul, nilai, format, warna){
+    const ada = nilai.map((v,k) => ['Responden '+(k+1), v]).filter(x => x[1] !== null);
+    if(!ada.length) return '';
+    const mk = Math.max(...ada.map(x => x[1]));
+    return `<div class="kotak"><h3>${esc(judul)}</h3>` + ada.map(([l,v]) => `
+      <div class="baris rata" style="grid-template-columns:minmax(90px,34%) 1fr 84px"><span class="lbl">${esc(l)}</span>
+      <span class="trek"><span class="isi-bar w${warna}" style="width:${Math.max(4,v/mk*100)}%"></span></span><b>${esc(format(v))}</b></div>`).join('') + '</div>';
+  }
+  function kategori(judul, teks, aturan, warna){
+    const hit = aturan.map(([nm,re]) => [nm, teks.filter(t => re.test(t.toLowerCase())).length]).filter(x => x[1] > 0).sort((a,b) => b[1]-a[1]);
+    if(!hit.length) return '';
+    return `<div class="kotak"><h3>${esc(judul)}</h3>` + hit.map(([nm,v]) => `
+      <div class="baris rata" style="grid-template-columns:minmax(110px,46%) 1fr 44px"><span class="lbl" title="${esc(nm)}">${esc(nm)}</span>
+      <span class="trek"><span class="isi-bar w${warna}" style="width:${Math.max(4,v/data.length*100)}%"></span></span><b>${v}</b></div>`).join('') +
+      `<p class="catatan">Jumlah responden yang menyebutkan (dari ${data.length} responden).</p></div>`;
+  }
+  const kendala = data.map(r => sel(r,iK).split(/rencana penyelesaiannya|solusinya|solusi/i)[0]);
+  const kartu = [];
+  const rb = rata(benih), rm = rata(modal), rl = rata(luas);
+  if(rb !== null) kartu.push(`<div class="angka"><b>${fmt(rb)}</b><span>Rata-rata benih (ekor)</span></div>`);
+  if(rm !== null) kartu.push(`<div class="angka"><b>${rp(rm)}</b><span>Rata-rata modal awal</span></div>`);
+  if(rl !== null) kartu.push(`<div class="angka"><b>${fmt(rl)} m²</b><span>Rata-rata luas kolam</span></div>`);
+  const grafik = [
+    batang('Estimasi benih ditebar per responden (ekor)', benih, fmt, 0),
+    batang('Estimasi modal awal per responden', modal, rp, 1),
+    batang('Luas kolam per responden (m²)', luas, v => fmt(v)+' m²', 2),
+    iK >= 0 ? kategori('Kendala terbesar yang disebutkan', kendala, [
+      ['Harga pakan mahal', /pakan/], ['Kualitas & debit air musiman', /\bair\b/], ['Ketersediaan benih belum stabil', /benih/],
+      ['Harga jual naik turun', /harga jual/], ['Keterbatasan modal', /modal/], ['Penyakit ikan', /penyakit/]], 1) : '',
+    iS >= 0 ? kategori('Sumber permodalan', data.map(r => sel(r,iS)), [
+      ['Swadaya / modal sendiri & kas kelompok', /swadaya|dana pribadi|modal sendiri|kas|khas/], ['Bantuan pemerintah / dinas', /bantuan|dinas|pemerintah|penyuluh/], ['KUR / pinjaman', /\bkur\b|pinjaman/]], 2) : '',
+    iP >= 0 ? kategori('Target pemasaran', data.map(r => sel(r,iP)), [
+      ['Pasar tradisional / lokal', /pasar tradisional|pasar lokal/], ['Pengepul', /pengepul/], ['Rumah makan / warung', /rumah makan|warung|pecel/],
+      ['Banjarmasin', /banjarmasin/], ['Marabahan', /marabahan/], ['Media sosial', /media sosial/]], 0) : ''
+  ].filter(Boolean);
+  if(!data.length || (!kartu.length && !grafik.length)){ box.innerHTML = '<div class="kosongbox">📈 Belum ada data yang bisa dibuat diagram.</div>'; return; }
+  box.innerHTML = `<div class="ringkas"><div class="angka"><b>${data.length}</b><span>Jumlah responden</span></div>${kartu.join('')}</div>
+    <div class="diagrams">${grafik.join('')}</div>
+    <p class="catatan">Diagram dibuat otomatis dari jawaban pada Google Sheet.${lokal ? ' Data yang tampil adalah salinan tersimpan.' : ''}</p>`;
+}
+
 async function muatData(n){
   const su = TUGAS[n].sheetUrl, box = $('#data'+n);
   const mid = su.match(/\/d\/([\w-]+)/), mg = su.match(/gid=(\d+)/);
@@ -310,6 +409,8 @@ async function muatData(n){
     box.innerHTML = `<div class="galat">😿 Data belum bisa dimuat.<br>Pastikan spreadsheet dibagikan dengan akses <b>"Siapa saja yang memiliki link"</b> sebagai <b>Pelihat</b>.<br>
       <button class="tombol" id="ulang${n}">Coba lagi</button> <a class="tombol" href="${esc(asli)}" target="_blank" rel="noopener">Buka spreadsheet</a></div>`;
     $('#ulang'+n).onclick = () => muatData(n);
+    if(TUGAS[n].dua && TUGAS[n].diagramFallback){ const f = parseCSV(TUGAS[n].diagramFallback); gambarDiagram4(n, f[0], f.slice(1), true); }
+    else if(TUGAS[n].dua && $('#diagram'+n)) $('#diagram'+n).innerHTML = '<div class="kosongbox">📈 Diagram belum bisa dimuat.</div>';
     return;
   }
   const rows = parseCSV(teks);
@@ -325,17 +426,79 @@ async function muatData(n){
   const pref = kolom.find(i => /keseluruhan/i.test(head[i]));
   st.chart = pref !== undefined ? pref : (calon.length ? calon[0] : -1);
 
+  // ringkasan skor kepuasan (jika ada kolom berskala Sangat Tidak Puas ... Sangat Puas)
+  const SKALA = {'sangat tidak puas':1,'tidak puas':2,'netral':3,'puas':4,'sangat puas':5};
+  const kolSkala = kolom.filter(i => { const v = data.map(r => (r[i]||'').trim().toLowerCase()).filter(Boolean); return v.length && v.every(x => x in SKALA); });
+  let statSkor = '';
+  if(kolSkala.length >= 3){
+    let tot=0, jml=0, puas=0;
+    data.forEach(r => kolSkala.forEach(i => { const sk = SKALA[(r[i]||'').trim().toLowerCase()]; if(sk){ tot+=sk; jml++; if(sk>=4) puas++; } }));
+    if(jml) statSkor = `<div class="angka"><b>${(tot/jml).toFixed(2)}</b><span>Rata-rata skor (1–5)</span></div>
+      <div class="angka"><b>${Math.round(puas/jml*100)}%</b><span>Puas &amp; Sangat Puas</span></div>`;
+  }
+
+  // ===== diagram =====
+  const URUT = ['sangat puas','puas','netral','tidak puas','sangat tidak puas'];
+  const WARNA = {'sangat puas':'#7a63d6','puas':'#8ecbf5','netral':'#ffd978','tidak puas':'#f7a8d0','sangat tidak puas':'#f28b9b'};
+  const NAMA = {'sangat puas':'Sangat Puas','puas':'Puas','netral':'Netral','tidak puas':'Tidak Puas','sangat tidak puas':'Sangat Tidak Puas'};
+  const hitung = i => { const h={}; data.forEach(r => { const v=(r[i]||'').trim(); if(v) h[v]=(h[v]||0)+1; }); return h; };
+  const jumlahSkala = (h,k) => Object.entries(h).filter(([x]) => x.toLowerCase()===k).reduce((a,[,v]) => a+v, 0);
+  function donut(items, warna, tengah){
+    const total = items.reduce((a,x) => a+x[1], 0) || 1, R = 42, C = 2*Math.PI*R; let off = 0;
+    const arcs = items.map(([l,v],i) => { const len = v/total*C;
+      const el = `<circle r="${R}" cx="60" cy="60" fill="none" stroke="${warna(l,i)}" stroke-width="20" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"><title>${esc(l)}: ${v}</title></circle>`;
+      off += len; return el; }).join('');
+    const leg = items.map(([l,v],i) => `<li><i style="background:${warna(l,i)}"></i>${esc(l)}: <b>${v}</b> (${Math.round(v/total*100)}%)</li>`).join('');
+    return `<div class="donat"><svg viewBox="0 0 120 120" role="img" aria-label="Diagram donat"><circle r="${R}" cx="60" cy="60" fill="none" stroke="#ece7fb" stroke-width="20"/>${arcs}<text x="60" y="66" text-anchor="middle" class="tengah">${esc(tengah)}</text></svg><ul class="legenda">${leg}</ul></div>`;
+  }
+  let diagram = '';
+  if(kolSkala.length >= 3){
+    const kJK = kolom.find(i => /jenis kelamin|gender/i.test(head[i]));
+    let d1 = '', d2 = '';
+    if(kJK !== undefined){
+      const items = Object.entries(hitung(kJK)).sort((a,b) => b[1]-a[1]);
+      const pal = ['#8272d6','#f7a8d0','#8ecbf5','#9be0bb'];
+      d1 = `<div class="kotak"><h3>Jenis kelamin responden</h3>${donut(items, (l,i) => pal[i%4], String(data.length))}</div>`;
+    }
+    if(pref !== undefined && kolSkala.includes(pref)){
+      const h = hitung(pref);
+      const items = URUT.map(k => [NAMA[k], jumlahSkala(h,k)]).filter(x => x[1] > 0);
+      d2 = `<div class="kotak"><h3>Kepuasan keseluruhan</h3>${donut(items, l => WARNA[l.toLowerCase()], String(data.length))}</div>`;
+    }
+    const noOf = i => { const m = head[i].match(/^(\d+)\./); return m ? +m[1] : null; };
+    const rataKol = i => { let t=0, j=0; data.forEach(r => { const s = SKALA[(r[i]||'').trim().toLowerCase()]; if(s){ t+=s; j++; } }); return j ? t/j : 0; };
+    const KELOMPOK = [[1,5,'Kinerja layanan'],[6,10,'Informasi transaksi'],[11,15,'Biaya'],[16,20,'Keamanan'],[21,25,'Kemudahan'],[26,30,'Pelayanan & keseluruhan']];
+    const grup = KELOMPOK.map(([a,b,nama]) => {
+      const cols = kolSkala.filter(i => { const n = noOf(i); return n !== null && n >= a && n <= b; });
+      return cols.length ? [nama, cols.reduce((x,i) => x + rataKol(i), 0) / cols.length] : null;
+    }).filter(Boolean);
+    const d3 = grup.length ? `<div class="kotak"><h3>Rata-rata skor per kelompok pertanyaan (1–5)</h3>` +
+      grup.map(([nm,v],i) => `<div class="baris rata"><span class="lbl" title="${esc(nm)}">${esc(nm)}</span><span class="trek"><span class="isi-bar w${i%3}" style="width:${v/5*100}%"></span></span><b>${v.toFixed(2)}</b></div>`).join('') + `</div>` : '';
+    const legH = URUT.map(k => `<span><i style="background:${WARNA[k]}"></i>${NAMA[k]}</span>`).join('');
+    const baris = kolSkala.map(i => {
+      const h = hitung(i), tot = Object.values(h).reduce((a,b) => a+b, 0) || 1;
+      const seg = URUT.map(k => { const v = jumlahSkala(h,k);
+        return v ? `<span style="width:${v/tot*100}%;background:${WARNA[k]}" title="${NAMA[k]}: ${v} (${Math.round(v/tot*100)}%)"></span>` : ''; }).join('');
+      const pendek = head[i].replace(/^(\d+)\.\s*Bagaimana tingkat kepuasan anda\s*(terhadap\s*)?/i, '$1. ').trim();
+      return `<div class="tumpuk"><span class="lbl" title="${esc(head[i])}">${esc(pendek)}</span><span class="bar">${seg}</span></div>`;
+    }).join('');
+    const d4 = `<div class="kotak lebar"><h3>Sebaran jawaban tiap pertanyaan</h3><div class="legendaH">${legH}</div>${baris}<p class="catatan">Arahkan kursor ke batang untuk melihat jumlah jawabannya.</p></div>`;
+    diagram = `<div class="diagrams">${d1}${d2}${d3}${d4}</div>`;
+  }
+
   box.innerHTML = `
     <div class="ringkas">
-      <div class="angka"><b>${data.length}</b><span>Jumlah data</span></div>
+      <div class="angka"><b>${data.length}</b><span>Jumlah responden</span></div>
       <div class="angka"><b>${kolom.length}</b><span>Kolom</span></div>
+      ${statSkor}
     </div>
-    <div class="kontrol">
+    ${diagram}
+    ${TUGAS[n].hanyaTabel ? '' : `<div class="kontrol">
       <label>Grafik kolom:
         <select id="pilih${n}">${kolom.map(i=>`<option value="${i}" ${i===st.chart?'selected':''}>${esc(head[i])}</option>`).join('')}</select>
       </label>
     </div>
-    <div class="grafik" id="grafik${n}"></div>
+    <div class="grafik" id="grafik${n}"></div>`}
     <div class="kontrol"><input type="search" id="cari${n}" placeholder="🔍 Cari data…" aria-label="Cari data"></div>
     <div class="tabelbox"><table class="tabel" id="tabel${n}"></table></div>
     <p class="catatan" id="info${n}"></p>
@@ -343,6 +506,7 @@ async function muatData(n){
 
   function gambarGrafik(){
     const g = $('#grafik'+n);
+    if(!g) return;
     if(st.chart<0){ g.innerHTML=''; return; }
     const hit = {};
     data.forEach(r => { const v=(r[st.chart]||'').trim(); if(v) hit[v]=(hit[v]||0)+1; });
@@ -367,32 +531,53 @@ async function muatData(n){
       '<thead><tr><th>#</th>' + kolom.map(i=>`<th data-k="${i}" tabindex="0" role="button">${esc(head[i])}${st.sort===i?(st.asc?' ▲':' ▼'):''}</th>`).join('') + '</tr></thead>' +
       '<tbody>' + (list.length ? list.map((r,k)=>`<tr><td>${k+1}</td>${kolom.map(i=>`<td>${esc(r[i]||'')}</td>`).join('')}</tr>`).join('') :
         `<tr><td colspan="${kolom.length+1}" class="kosongtbl">Tidak ada data yang cocok 🍃</td></tr>`) + '</tbody>';
-    $('#info'+n).textContent = `Menampilkan ${list.length} dari ${data.length} data.` + (kolom.length<head.length ? ' Kolom data pribadi (email, nomor HP) disembunyikan.' : '') + (sumber==='lokal' ? ' Data yang tampil adalah salinan tersimpan dari spreadsheet.' : '');
+    $('#info'+n).textContent = `Menampilkan ${list.length} dari ${data.length} data.` + (kolom.length<head.length ? ' Kolom data pribadi (email, token, nomor HP) disembunyikan.' : '') + (sumber==='lokal' ? ' Data yang tampil adalah salinan tersimpan dari spreadsheet.' : '');
   }
-  $('#pilih'+n).onchange = e => { st.chart = +e.target.value; gambarGrafik(); };
+  if($('#pilih'+n)) $('#pilih'+n).onchange = e => { st.chart = +e.target.value; gambarGrafik(); };
   $('#cari'+n).oninput = e => { st.q = e.target.value; gambarTabel(); };
   $('#ulang'+n).onclick = () => muatData(n);
   const urutKlik = e => { const th = e.target.closest('th[data-k]'); if(!th) return; const k=+th.dataset.k; st.asc = st.sort===k ? !st.asc : true; st.sort=k; gambarTabel(); };
   $('#tabel'+n).addEventListener('click', urutKlik);
   $('#tabel'+n).addEventListener('keydown', e => { if(e.key==='Enter') urutKlik(e); });
   gambarGrafik(); gambarTabel();
+  if(TUGAS[n].dua) gambarDiagram4(n, head, data, sumber==='lokal');
 }
 
-[2,3,4].forEach(n => {
+[2,3,4,'akhir'].forEach(n => {
   const t = TUGAS[n];
-  let link = `<h2>🔗 ${esc(t.judul)}: Link</h2><p>${esc(t.deskripsiLink)}</p>`;
+  const head = `<h2>🔗 ${esc(t.judul)}: Link</h2><p>${esc(t.deskripsiLink)}</p>`;
+  let tombol = '';
   if (t.links && t.links.length) {
-    link += '<div class="kontrol">' + t.links.map(l => `<a class="tombol" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('') + '</div>';
-  } else {
-    link += '<span class="tombol mati">Belum ada link</span>';
+    tombol = '<div class="kontrol">' + t.links.map(l => `<a class="tombol" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('') + '</div>';
+  } else if (!t.formEmbed) {
+    tombol = '<span class="tombol mati">Belum ada link</span>';
   }
-  if (t.formEmbed) link += `<details class="form"><summary>📝 Isi formulir di halaman ini</summary>
-      <iframe class="embed" src="${esc(t.formEmbed)}" title="Formulir ${esc(t.judul)}" loading="lazy">Memuat…</iframe></details>`;
+  let form = '';
+  if (t.formEmbed) form = `<iframe class="embed" src="${esc(t.formEmbed)}" title="Formulir ${esc(t.judul)}">Memuat…</iframe>
+      <p class="catatan">Formulir tidak tampil? <a href="${esc(t.formLink || t.formEmbed.replace('?embedded=true',''))}" target="_blank" rel="noopener">Buka di tab baru</a>.</p>`;
+  const link = t.formFirst ? head + form + tombol : head + tombol + form;
 
   let dat = `<h2>📊 ${esc(t.judul)}: Sajian Data</h2><p>${esc(t.deskripsiData)}</p>`;
   dat += (t.sheetUrl || t.csvData) ? `<div class="data" id="data${n}"></div>` : '<span class="tombol mati">Belum ada spreadsheet</span>';
 
-  $('#tugas'+n).innerHTML = `<div class="kartu isi">${link}</div>` + (t.tanpaData ? '' : `<div class="kartu isi">${dat}</div>`);
+  let kartuData = '';
+  if (!t.tanpaData) {
+    if (t.dua) {
+      kartuData = `<div class="kartu isi"><details class="form"><summary>📊 ${esc(t.judul)}: Sajian Data (klik untuk membuka)</summary>
+        <p style="margin-top:12px">${esc(t.deskripsiData)}</p>
+        ${t.diagramEmbed ? `<iframe class="embed" src="${esc(t.diagramEmbed)}" title="Sajian data diagram ${esc(t.judul)}" loading="lazy" allowfullscreen></iframe>
+        <p class="catatan">Diagram tidak tampil? <a href="${esc(t.diagramEmbed)}" target="_blank" rel="noopener">Buka di tab baru</a>.</p>` : ''}
+      </details></div>`;
+    } else if (t.lipat) {
+      kartuData = `<div class="kartu isi"><details class="form"><summary>📊 ${esc(t.judul)}: Sajian Data (klik untuk membuka)</summary>
+        <p style="margin-top:12px">${esc(t.deskripsiData)}</p>
+        ${t.linkData ? `<div class="kontrol"><a class="tombol" href="${esc(t.linkData)}" target="_blank" rel="noopener">Buka sajian data (AI Studio) ✨</a></div>` : ''}
+        ${(t.sheetUrl || t.csvData) ? `<div class="data" id="data${n}"></div>` : ''}</details></div>`;
+    } else {
+      kartuData = `<div class="kartu isi">${dat}</div>`;
+    }
+  }
+  $('#tugas'+n).innerHTML = `<div class="kartu isi">${link}</div>` + kartuData;
   if (t.sheetUrl || t.csvData) muatData(n);
 });
 
